@@ -1,0 +1,18 @@
+{
+  "id": "com.example.arrow",
+  "name": "Arrow Tool",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "A drawing tool for arrows: drag from the tail to the point. Its panel sets how thick they are.",
+  "main": "plugin.js",
+  "permissions": ["design.write"],
+  "contributes": {
+    "tools": [{ "id": "arrow", "title": "Arrow", "hint": "drag from the tail to the point · Shift = straight or 45°", "icon": "arrow.svg" }],
+    "panels": [{ "id": "look", "title": "Arrow", "fields": [
+      { "type": "number", "id": "shaft", "label": "Shaft width", "value": 4, "min": 0.5, "max": 200, "step": 0.5, "unit": "mm" },
+      { "type": "number", "id": "head", "label": "Head size", "value": 12, "min": 1, "max": 400, "step": 1, "unit": "mm" },
+      { "type": "check", "id": "both", "label": "Point at both ends", "value": false }
+    ] }]
+  }
+}

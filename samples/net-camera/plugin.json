@@ -1,0 +1,23 @@
+{
+  "id": "com.example.net-camera",
+  "name": "Network Camera",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Shows the picture of a camera on your network, such as an ESP32 camera, in a panel.",
+  "main": "plugin.js",
+  "permissions": ["network.local"],
+  "contributes": {
+    "panels": [{
+      "id": "camera",
+      "title": "Network Camera",
+      "fields": [
+        { "type": "text", "id": "address", "label": "Address of its picture", "value": "", "most": 300 },
+        { "type": "text", "id": "user", "label": "User name, if it wants one", "value": "" },
+        { "type": "password", "id": "secret", "label": "Password, if it wants one" },
+        { "type": "check", "id": "live", "label": "Keep it going", "value": false },
+        { "type": "button", "id": "connect", "label": "Show Picture", "whileRunning": true, "hint": "PiLight asks the first time whether the plugin may talk to the camera" }
+      ]
+    }]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "com.example.bedhelper",
+  "name": "Bed Helper",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Brightens dark photos of the bed, and works out the material height from a depth gauge.",
+  "main": "plugin.js",
+  "permissions": ["camera", "focus"],
+  "contributes": {
+    "steps": [{ "at": "photo.after" }, { "at": "focus.measure", "title": "Gauge…" }]
+  }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "pilight-plugin"
+version = "0.1.0"
+edition = "2021"
+description = "Write the heavy part of a PiLight plugin in Rust"
+license = "MIT OR Apache-2.0"
+
+[workspace]

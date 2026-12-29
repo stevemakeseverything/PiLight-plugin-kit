@@ -1,0 +1,16 @@
+{
+  "id": "com.example.voronoi",
+  "name": "Simple Voronoi",
+  "version": "1.1.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Makes a panel full of natural-looking cells, for lamps, screens and decoration. The cells are worked out in Rust.",
+  "main": "plugin.js",
+  "wasm": "voronoi.wasm",
+  "permissions": ["design.read", "design.write"],
+  "contributes": {
+    "commands": [{ "id": "make", "title": "Make Voronoi Panel…", "icon": "cells.svg" }],
+    "menus": [{ "menu": "tools", "command": "make" }],
+    "toolbar": [{ "bar": "plugins", "command": "make" }]
+  }
+}

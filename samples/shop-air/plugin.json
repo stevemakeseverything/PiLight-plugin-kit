@@ -1,0 +1,29 @@
+{
+  "id": "com.example.shop-air",
+  "name": "Shop Air",
+  "version": "1.1.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Turns an air filter or fan on a smart plug on when a job starts, and off when it ends.",
+  "main": "plugin.js",
+  "permissions": ["laser.read", "network.local"],
+  "activate": ["event:job.started", "event:job.finished", "event:job.stopped"],
+  "contributes": {
+    "commands": [{ "id": "airOn", "title": "Air On" }, { "id": "airOff", "title": "Air Off" }],
+    "panelButtons": [
+      { "panel": "job", "command": "airOn", "whileRunning": true },
+      { "panel": "job", "command": "airOff", "whileRunning": true }
+    ],
+    "panels": [{
+      "id": "air",
+      "title": "Shop Air",
+      "fields": [
+        { "type": "text", "id": "on", "label": "Address that turns it on", "value": "", "most": 300 },
+        { "type": "text", "id": "off", "label": "Address that turns it off", "value": "", "most": 300 },
+        { "type": "check", "id": "auto", "label": "Switch it with every job", "value": true },
+        { "type": "button", "id": "turnOn", "label": "Turn On", "hint": "PiLight asks the first time whether the plugin may talk to the plug" },
+        { "type": "button", "id": "turnOff", "label": "Turn Off" }
+      ]
+    }]
+  }
+}

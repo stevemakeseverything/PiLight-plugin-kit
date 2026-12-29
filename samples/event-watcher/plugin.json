@@ -1,0 +1,11 @@
+{
+  "id": "com.example.event-watcher",
+  "name": "Event Watcher",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Writes down everything PiLight tells plugins. See it in Tools ▸ Plugins, under Show details.",
+  "main": "plugin.js",
+  "permissions": ["design.read", "laser.read"],
+  "activate": ["event:tab.opened", "event:tab.activated", "event:project.opened", "event:design.changed", "event:selection.changed", "event:laser.added", "event:laser.connected", "event:job.started"]
+}

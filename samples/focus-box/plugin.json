@@ -1,0 +1,22 @@
+{
+  "id": "com.example.focus-box",
+  "name": "Focus Box",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Focuses with a controller of your own on the network, such as an ESP32 that moves the laser's head, instead of PiLight.",
+  "main": "plugin.js",
+  "permissions": ["laser.read", "focus", "network.local"],
+  "contributes": {
+    "panels": [{
+      "id": "box",
+      "title": "Focus Box",
+      "fields": [
+        { "type": "text", "id": "address", "label": "Address that focuses", "value": "", "most": 300, "hint": "{height} becomes the material's height in mm" },
+        { "type": "number", "id": "height", "label": "Material height", "value": 3, "min": 0, "max": 50, "step": 0.1, "unit": "mm" },
+        { "type": "button", "id": "only", "label": "Only for This Laser", "hint": "Hides this panel for your other lasers, and leaves their focusing alone" }
+      ]
+    }],
+    "steps": [{ "at": "focus.instead" }]
+  }
+}

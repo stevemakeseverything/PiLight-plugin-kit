@@ -1,0 +1,14 @@
+{
+  "id": "com.example.holes",
+  "name": "Row of Holes",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "Your Name",
+  "description": "Adds a row of evenly spaced round holes.",
+  "main": "plugin.js",
+  "permissions": ["design.read", "design.write"],
+  "contributes": {
+    "commands": [{ "id": "make", "title": "Row of Holes…" }],
+    "menus": [{ "menu": "tools", "command": "make" }]
+  }
+}

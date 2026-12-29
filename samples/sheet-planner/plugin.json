@@ -1,0 +1,24 @@
+{
+  "id": "com.example.sheetplanner",
+  "name": "Sheet Planner",
+  "version": "1.0.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "A panel that shows how many copies of what's selected fit on a sheet, and lays them out.",
+  "main": "plugin.js",
+  "permissions": ["design.read", "design.write"],
+  "contributes": {
+    "panels": [{
+      "id": "sheet",
+      "title": "Sheet",
+      "fields": [
+        { "type": "number", "id": "width", "label": "Sheet width", "value": 300, "min": 10, "max": 5000, "unit": "mm" },
+        { "type": "number", "id": "height", "label": "Sheet height", "value": 200, "min": 10, "max": 5000, "unit": "mm" },
+        { "type": "number", "id": "gap", "label": "Gap", "value": 2, "min": 0, "max": 100, "step": 0.5, "unit": "mm" },
+        { "type": "number", "id": "wanted", "label": "Copies wanted", "value": 100, "min": 1, "max": 500, "whole": true },
+        { "type": "check", "id": "turn", "label": "Turn them a quarter if more fit", "value": true },
+        { "type": "button", "id": "place", "label": "Lay Them Out", "hint": "Puts the copies on the design, starting at its corner" }
+      ]
+    }]
+  }
+}

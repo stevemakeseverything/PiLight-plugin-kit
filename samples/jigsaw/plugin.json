@@ -1,0 +1,15 @@
+{
+  "id": "com.example.jigsaw",
+  "name": "Simple Jigsaw",
+  "version": "1.2.0",
+  "api": 1,
+  "publisher": "PiLight sample",
+  "description": "Cuts the selected shape or picture into jigsaw pieces: how many, how big the tabs are, and on which layer.",
+  "main": "plugin.js",
+  "permissions": ["design.read", "design.write"],
+  "contributes": {
+    "commands": [{ "id": "make", "title": "Make Jigsaw…", "icon": "puzzle.svg", "needs": "selection" }],
+    "menus": [{ "menu": "tools", "command": "make" }, { "menu": "workspace", "command": "make" }],
+    "toolbar": [{ "bar": "plugins", "command": "make" }]
+  }
+}
