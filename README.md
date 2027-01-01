@@ -34,8 +34,19 @@ with your own ID. The files are then in `samples/mine`: drop one on PiLight's wi
 ## Good to know
 
 - **This is a draft for API 1.** Names and rules can still change. The guide says which parts need a PiLight newer than 1.3.0.
-- **You can share a plugin with testers** by adding their computers' IDs, up to 100. Sending plugins in for PiLight's own list isn't open yet.
+- **You can share a plugin with testers** by adding their computers' IDs, up to 100.
 - **Something wrong or missing?** Open an issue here.
+
+## Sending in your plugin
+
+Is your plugin ready for everyone? Open a pull request here with its source in a folder of its own, `plugins/<name>`.
+
+- Use an `id` of your own in `plugin.json`, not `com.pilight.…`.
+- Say what it does and what you tried it on. If nobody has tried it on a real laser yet, say that too.
+- Send only code that you wrote, or whose license allows it, and name where it comes from.
+
+The source is public here. We review it, sign the plugin, and put it in the registry, where everyone finds it under
+**Tools ▸ Plugins…** in PiLight.
 
 ## License
 
