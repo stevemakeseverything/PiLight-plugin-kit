@@ -749,9 +749,10 @@ A plugin that goes past one of the times, or uses up its memory, is stopped, and
 
 ## Handing it in
 
-**This isn't open yet.** There's no place to send plugins, and the rules may change. The plan:
+The rules may still change. For now:
 
-1. You send the plugin and its source, the Rust source too.
+1. You open a pull request on the [plugin kit](https://github.com/stevemakeseverything/PiLight-plugin-kit) with the plugin's source, the Rust source too, and the license you want.
+   It's public there. To keep it private, fill in [this form](https://github.com/stevemakeseverything/PiLight-plugin-kit/issues/new?template=private-plugin.yml) instead, without the code.
 2. A person reads it and tries it. Asking for few permissions, and saying what each is for, makes that quicker.
 3. PiLight signs it. It's then marked as checked, and shows in **Browse** in the Plugins window.
 

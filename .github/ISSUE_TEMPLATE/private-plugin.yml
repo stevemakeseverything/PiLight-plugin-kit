@@ -1,0 +1,49 @@
+name: Send in a plugin privately
+description: For a plugin whose source you don't want to be public. Don't put the code here.
+title: "Private plugin: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public, so leave the code out. We'll answer here and arrange how you can send it.
+        Is your source allowed to be public? Then open a pull request instead: that's quicker.
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do?
+    validations:
+      required: true
+  - type: input
+    id: tried
+    attributes:
+      label: What did you try it on?
+      description: Your computer, and the laser if you used one. "Not on a real laser yet" is fine.
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: What may people do with the plugin?
+      options:
+        - All rights reserved (people may only use it in PiLight)
+        - Another license (name it below)
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Anything else about the license
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Please check
+      options:
+        - label: I wrote this plugin, or I'm allowed to send it in
+          required: true
+        - label: PiLight may check, sign and hand out this plugin in its registry, free of charge
+          required: true

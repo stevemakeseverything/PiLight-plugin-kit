@@ -43,11 +43,16 @@ Is your plugin ready for everyone? Open a pull request here with its source in a
 
 - Use an `id` of your own in `plugin.json`, not `com.pilight.…`.
 - Say what it does and what you tried it on. If nobody has tried it on a real laser yet, say that too.
+- Pick the license you want, and add it as a `LICENSE` file in the plugin's folder. It stays your plugin.
 - Send only code that you wrote, or whose license allows it, and name where it comes from.
 
-The source is public here. We review it, sign the plugin, and put it in the registry, where everyone finds it under
+The source is public here. **Want to keep it private?** Don't open a pull request: fill in
+[this form](https://github.com/stevemakeseverything/PiLight-plugin-kit/issues/new?template=private-plugin.yml), without the code, and we'll arrange another way.
+
+We review it, sign the plugin, and put it in the registry, where everyone finds it under
 **Tools ▸ Plugins…** in PiLight.
 
 ## License
 
 The kit is under the MIT license or the Apache License 2.0, whichever you prefer. What you make with it is yours.
+Plugins that people sent in, in `plugins`, are under the license in their own folder.
