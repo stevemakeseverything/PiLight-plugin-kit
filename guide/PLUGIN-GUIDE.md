@@ -149,6 +149,7 @@ PiLight refuses a plugin with a setting it doesn't know, so a spelling mistake s
 | `layer` | `title`, `types`, `fields` (one per plugin) | 1 |
 | `steps` | `at`, and if you like `title` | one per moment |
 | `boxes` | `id`, `title`, `fields`, and if you like `hint`: types of box in the Box Maker. Newer than 1.2.0 | 20 |
+| `files` | `extensions` (such as `["stl"]`) and `command`: files of these kinds, dropped on the design or picked in Import, run the command with `{ file }`. Not for kinds PiLight opens itself. PiLight 1.6.0 or newer | |
 
 Commands, panels, tools, the layer settings, steps and boxes can each have `lasers` too.
 
@@ -225,15 +226,16 @@ if (first) {
 | `design.add(object or list, { group })` | Adds `path`, `rect`, `ellipse`, `polygon`, `star` or `text` objects |
 | `design.redraw(id, { d, values, box, name, parts })` | Draws a shape the plugin made again, in its place (see [Letting the user edit it](#letting-the-user-edit-it)) |
 | `design.reshape([{ id, d }, …])` | Gives any shapes new outlines, where they are. A text or a shape with settings becomes a plain shape for good. With `shape` instead of `d`, it becomes one of the shape tool's shapes: `{ id, shape: { type: "ellipse", x, y, width, height } }`. `apart` is a list of such shapes that become new objects, in a group with it. |
-| `design.picture(id, { size })` | A picture's pixels, with its longer side at most `size` (up to 2048; 1024 if you leave it out). `original: true`: as it was before your plugin changed it (see [below](#pictures-they-can-change-again)). |
-| `design.subject(id, { size })` | What a photo shows, found by the computer itself: `{ width, height, opacity }`, a byte for each pixel of a copy like `design.picture`'s, 0 for the background and 255 for the subject, all 0 if nothing stands out. `null` where the computer can't: so far it's only on a Mac with macOS 14 or later, so have another way too. Newer than 1.2.0: check that `pilight.design.subject` is there. The picture stays on the computer. |
+| `design.picture(id, { size })` | A picture's pixels, with its longer side at most `size` (up to 2048; 1024 if you leave it out). `original: true`: as it was before your plugin changed it (see [below](#pictures-they-can-change-again)). After PiLight 1.3.0: `cropped: true` makes what the user cropped away see-through, and `corners` tells where its top left, top right, bottom right and bottom left are in the design, turned and mirrored as it is, so you can put shapes exactly on it. |
+| `design.subject(id, { size })` | What a photo shows, found by the computer itself: `{ width, height, opacity }`, a byte for each pixel of a copy like `design.picture`'s, 0 for the background and 255 for the subject, all 0 if nothing stands out. `null` where the computer can't: it works on a Mac with macOS 14 or later, and on Windows and Linux after PiLight 1.4.1 if the user lets PiLight download what it needs, so have another way too. Newer than 1.2.0: check that `pilight.design.subject` is there. The picture stays on the computer. |
 | `design.setPicture(id, { width, height, opacity })` | Cuts a picture out: a byte for each pixel of your copy, 0 where it goes and 255 where it stays. The picture itself stays as fine as it was. With `pixels` instead, those are the picture. `edit` lets the user change it again. |
+| `design.setCrystal({ shape, width, depth, height, index, dots, name, edit })` | Adds a piece of crystal with dots inside it, for Inner Engraving, or changes the one with this `id`. `dots` is a `Uint16Array` with three numbers for each dot: from the left, the front and the bottom, 0 to 65535 across the crystal. It gets a page of its own if there's anything else to engrave. PiLight 1.6.0 or newer. |
 | `design.addPicture({ width, height, pixels }, place)` | Adds a picture: four bytes for each pixel, up to 2048 a side. `place` has `x`, `y`, `anchor`, `width` and `height` in mm, `layer` (one for pictures) and `name`. Newer than 1.3.0: check that `pilight.design.addPicture` is there. |
 | `design.update(ids, changes)` | Moves (`x`, `y`, or `dx`, `dy`), resizes, turns (`rotate`), renames, or changes the layer. Several objects change as one. |
 | `design.remove(ids)` · `design.select(ids)` · `design.group(ids)` | Remove, select, group |
 | `design.combine(ids, how)` | `"union"`, `"subtract"`, `"intersect"` or `"exclude"` |
 | `design.offset(ids, { distance, corners, keep })` | Outlines at a distance; inward below 0 |
-| `design.addLayer({ name, type })` | A `"cut"`, `"line"`, `"engrave"` or (after PiLight 1.3.0) `"image"` layer, with PiLight's usual speed and power |
+| `design.addLayer({ name, type, color })` | A `"cut"`, `"line"`, `"engrave"` or (after PiLight 1.3.0) `"image"` layer, with PiLight's usual speed and power. `color` (`#rrggbb`, after PiLight 1.3.0) is a wish: PiLight picks another if a layer has it already or it's too light to see. |
 
 - Add many objects in one `add`, not in a loop: it's faster.
 - All that one press of a button changes is one Undo step, however many calls it took. In PiLight 1.2.0 each call is a step of its own.
@@ -241,6 +243,7 @@ if (first) {
 - The design can't change while your window is open, in `draw`, in a step, or while PiLight gets a job ready.
 - If the user brings another project to the front meanwhile, changes are refused, so nothing lands in the wrong one.
 - `ui.message(text)` shows a short message with the plugin's name.
+- `ui.form`, `ui.read` and `ui.saveFile`: windows, and the files the user picks in them. See "Windows".
 
 ## Letting the user edit it
 
@@ -299,8 +302,11 @@ only from a button, a tool or a step, one at a time, and never while the laser i
 | `choice` | `options`: texts, or `{ value, label }` | text |
 | `text` | `most`: how many characters | text |
 | `color` | | `#rrggbb` |
+| `colors` | `options`: `{ value, label, color }` each, to click on and off, such as the colors found in a picture | a list of the ones that are off, by `value` |
 | `brush` | `options`: kinds of stroke, as for `choice`. `size`: its width to start with, 2 to 400 | a list of strokes: `{ kind, size, points: [x, y, x, y, …] }` |
 | `view` | `min`, `max`: how close and how far it zooms | `{ x, y, size }`: which part shows |
+| `file` | `extensions`: such as `["stl"]`. The user picks a file or drops one on the window. PiLight 1.6.0 or newer | `{ name, size, key }`, or `null` |
+| `place` | `min`, `max`: its longest side, in mm. `reach`: how far it can go. For something in the preview's `scene`. PiLight 1.6.0 or newer | `{ x, y, z, a, b, c, size }` |
 | `note` | `text`: words between the fields | |
 
 Each field also has `id`, `label`, and if you like `value` (what it starts with) and `hint`. The form's `values` go before those, by `id`, where they fit. `remember: ["size"]` in the form lists fields that start with what the user chose the last time, on this computer; `values` still goes before that. It needs a PiLight newer than 1.3.0, and older ones refuse a form that has it. A field with the unit `mm` shows inches to someone who works in
@@ -309,11 +315,14 @@ inches, and still gives you mm.
 `when: { field: "kind", is: ["round", "oval"] }` shows a field only while a choice or check box beside it has one of those values (`true` or `false` for a check box). It
 keeps its value while it's away.
 
+`tabs: [{ label: "Size", fields: ["width", "height"] }, { label: "Look", fields: ["color"] }]` in the form puts a long list of fields behind tabs, at most 6. A field
+is in one tab. Those in none of them, and notes, stay above the tabs. A tab can't be picked while none of its fields show. It needs PiLight 1.6.0 or newer.
+
 A `view` field lets the user drag the preview's picture about and zoom it, as with a map. `x` and `y` say how far its middle has moved, in widths and heights of
 the picture you began with, and `size` how much wider it is: 0.5 is twice as close. PiLight moves the old picture until your preview has drawn the new one. A
-window has one `view` or one `brush`, and `remember` can't have either.
+window has one `view` or one `brush`, and `remember` can't have either, nor a `colors` field.
 
-Both need a PiLight newer than 1.3.0.
+All of these need a PiLight newer than 1.3.0, and so does `colors`.
 
 `preview(values)` runs at each change. Give back any of:
 
@@ -323,12 +332,58 @@ Both need a PiLight newer than 1.3.0.
   a checkerboard. With a `brush` field, the user paints on it, and the strokes are in its pixels. The first, third, … kinds of stroke are drawn in the theme's color, the others in red. Any `shapes` go over it, in its pixels too.
 - `texts`: words on the picture, each with `text`, `x`, `y` (the line they stand on), `size`, and if you like `align` and `bold`. Newer than 1.3.0.
 - `rows`: a small table under it, such as `[["Pieces", 12]]`. In a window: newer than 1.3.0.
-- `options`: new options for some of the window's choices, by `id`, such as what was found for a text the user typed: `{ which: [{ value, label }, …] }`. Newer than 1.3.0.
+- `options`: new options for some of the window's choices and `colors`, by `id`, such as what was found for a text the user typed: `{ which: [{ value, label }, …] }`. Newer than 1.3.0.
+- `scene`: a 3D view instead of a picture, for windows. See below. PiLight 1.6.0 or newer.
+- `values`: what some fields are to have from now on, by `id`, such as a size that fits the file just picked. PiLight 1.6.0 or newer.
 - `note`: a line of text.
 - `problem`: why the values can't be used. It switches the OK button off.
 
-A preview may take 2 seconds without a pause, and a button 10. For longer work, do a part, wait for any answer from PiLight (`await pilight.design.info()`), and
+A preview and a button may take 2 minutes without a pause (2 and 10 seconds in PiLight 1.4.1 and older), but nobody likes to wait: aim for under a second. For longer work, do a part, wait for any answer from PiLight (`await pilight.design.info()`), and
 go on: the time starts again. The window can already be open meanwhile, and says "Working…" until its first preview is there.
+
+### Files and 3D
+
+PiLight 1.6.0 or newer. A `file` field gives the file's name and size, never where it is. `ui.read(file, from, length)` reads up to 8 MB of it in one go, so a big
+one is best read in parts. `ui.saveFile(name, part)` saves one where the user says: `part(0)`, `part(1)` and so on give what goes in it, until one gives nothing.
+Call it once the window is closed. Neither takes a permission, since the user picks each file.
+
+```js
+pilight.commands.on("show", async () => {
+  let points = new Float32Array();
+  const v = await pilight.ui.form({ title: "Points", ok: "Save…", fields: [
+    { type: "file", id: "file", label: "Points", extensions: ["xyz"] },
+    { type: "place", id: "place", label: "Place", max: 100, when: { field: "file", is: ["there"] } },
+  ] }, async ({ file, place }) => {
+    const solids = [{ kind: "box", size: [50, 50, 80] }];
+    if (!file) return { scene: { solids }, problem: "Choose a file." };
+    const numbers = String.fromCharCode(...(await pilight.ui.read(file, 0, 30000))).trim().split(/\s+/).map(Number);
+    points = Float32Array.from(numbers.slice(0, numbers.length - (numbers.length % 3)), (n, i) => n + [place.x, place.y, place.z + 40][i % 3]);
+    return { scene: { solids, middle: [0, 0, 40], placed: place, points }, rows: [["Points", points.length / 3]] };
+  });
+  if (v) await pilight.ui.saveFile("points.xyz", (part) => (part ? null : points.join(" ")));
+});
+```
+
+In a `scene`, x goes right, y to the back and z up, in mm, and a solid's `at` is the middle of its bottom. While the user drags what the `place` field stands for,
+PiLight moves the points you gave along, so say in `placed` which place they were made with, and make them again for the new one.
+
+`plates` in a `scene` are pieces of sheet lying flat, such as layers of wood: `{ d, z, thick, lines }`, where `d` is the outline with its holes as path data seen from above (x to the right, y to the front), `z` is how high
+its underside is, and `lines` is what's engraved on top. With an `x` instead of `z` and `lines`, a plate stands upright with its left side there, and `d` is its outline seen from the left (x to the front, y down from 0: what's above 0 has a y below 0). With a `y` instead, it faces the front, with its front side there, and `d` is seen from the front (x to the right). `warn: true` draws a plate in red: use it for a piece with something wrong, and say what in `note`. A lying one can be bent: `bends: [{ from: 40, to: 90, angle: 90 }]` rolls up what's between x = 40 and 90 by 90°, and what's right of it goes along; it's put in the middle of the view. They're lit like material, each in another shade than the one under it, and they follow the window's first `place` field. A `place` with `reach: 0` stays where it is: it's only rotated and scaled.
+
+A window can have up to 4 `place` fields. The handles are for the one on the open tab. Give the points of each in turn, and say in `parts` how many are whose:
+`parts: [{ field: "model", count: 5000, placed: model }, { field: "words", count: 800, placed: words }]`.
+
+STEP and IGES files hold surfaces, not triangles. `const ply = await pilight.ui.convert(file)` turns one into a PLY file, which you read with `ui.read`
+as usual. The reader that does it is 7.6 MB (2.3 MB in your package), so it isn't in PiLight: add `dist/occt-import-js.wasm` from
+[occt-import-js](https://github.com/kovacsv/occt-import-js) 0.0.23 to your package, unchanged, with its licenses (LGPL-2.1), and name it in plugin.json:
+`"solids": "occt-import-js.wasm"`. PiLight takes only that version.
+
+For a photo, `pilight.ui.image(file, { size })` gives its pixels, and `pilight.ui.subject(file, { size })` which of them are its subject.
+`pilight.ui.depth(file)` gives how near each place in it is: `{ width, height, near }`, from 0 (the farthest) to 65,535 (the nearest), or `null` where the computer
+can't tell or the user doesn't want the download it needs (about 300 MB, once; PiLight asks).
+
+For words, a `font` field lists the user's fonts, a `text` field with `lines: true` takes more than one line, and `ui.textOutline(text, { font, size })` gives the
+outline of the words as path data.
 
 ## Panels
 
@@ -722,10 +777,10 @@ A plugin that goes past one of the times, or uses up its memory, is stopped, and
 
 | | |
 |---|---|
-| Starting | 3 seconds |
-| A button, a panel's button, a tool's `done` | 10 seconds of work at a stretch |
-| `preview`, `draw`, a box's parts, an event | 2 seconds |
-| A step, or a layer's shapes | 10 seconds of work, 20 seconds in all; an open window doesn't count for a step |
+| Starting | 10 seconds |
+| A button, a panel's button, a tool's `done`, `preview` | 2 minutes of work at a stretch; Cancel ends it sooner |
+| `draw`, a box's parts, an event | 10 seconds |
+| A step, or a layer's shapes | 20 seconds in all; an open window doesn't count for a step |
 | Memory | 64 MB, and 128 MB for Rust |
 | The package | 5 MB, and 20 MB unpacked |
 | One `add` | 2,000 objects, a million points |
